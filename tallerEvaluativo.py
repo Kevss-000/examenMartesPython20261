@@ -289,4 +289,56 @@ def menu_principal():
 # -----------------------------
 # EJECUTAR PROGRAMA
 # -----------------------------
-menu_principal()
+# """menu_principal()
+
+# Actúa como un desarrollador de Python que está creando un prototipo para una empresa de servicios públicos.
+
+# Necesito que desarrolles un programa en Python que simule un sistema básico de gestión de usuarios y consumo energético.
+
+# El programa debe cumplir los siguientes requisitos:
+
+# 1. Implementar un sistema de registro y login.
+
+# * El registro debe permitir crear un usuario con correo y contraseña.
+# * Los usuarios deben guardarse en una lista de diccionarios.
+# * El login debe validar las credenciales.
+# * Debe permitir máximo 3 intentos de inicio de sesión.
+# * Si el login es exitoso debe mostrar “Login exitoso”.
+# * Si se fallan los 3 intentos debe mostrar “Cuenta bloqueada temporalmente”.
+
+# 2. Crear una lista llamada usuarios_servicio que contenga 10 usuarios del servicio público.
+
+# Cada usuario debe ser un diccionario con los siguientes campos:
+
+# * id (entero)
+# * nombre (texto)
+# * documento (número o texto)
+# * estrato (entre 1 y 6)
+# * consumoEnergetico (lista de 30 valores numéricos que representen consumo en KWH)
+# * estado (ACTIVO o SUSPENDIDO)
+
+# Los datos pueden generarse usando valores aleatorios.
+
+# 3. Generar también un conjunto de 500 registros numéricos para simular lecturas de consumo energético.
+
+# 4. El sistema debe tener un menú después del login que permita:
+
+# * Mostrar usuarios del servicio
+# * Ordenar usuarios por consumo energético de menor a mayor
+# * Agregar usuarios usando append()
+# * Insertar usuarios usando insert()
+# * Eliminar usuarios usando remove()
+# * Eliminar el último usuario usando pop()
+
+# 5. El código debe estar organizado usando funciones (def) para cada proceso del sistema.
+
+# 6. El programa debe tener un flujo claro con:
+
+# * menú principal
+# * registro
+# * login
+# * menú de gestión de usuarios
+# * opción de salir del sistema
+
+# El código debe ser claro, funcional y fácil de entender para un estudiante universitario que está aprendiendo estructuras de datos básicas en Python.
+# """
