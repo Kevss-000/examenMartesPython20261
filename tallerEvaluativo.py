@@ -3,20 +3,19 @@ import random
 # -----------------------------
 # LISTAS PRINCIPALES
 # -----------------------------
-
 usuarios_registrados = []
 usuarios_servicio = []
 lecturas = []
 
 # -----------------------------
-# REGISTRO DE USUARIO
+# REGISTRO
 # -----------------------------
 def registrar_usuario():
 
     print("\n--- REGISTRO ---")
 
-    correo = input("Ingrese correo: ")
-    password = input("Ingrese contraseña: ")
+    correo = input("Correo: ")
+    password = input("Password: ")
 
     usuario = {
         "correo": correo,
@@ -40,7 +39,7 @@ def login_usuario():
         print("\n--- LOGIN ---")
 
         correo = input("Correo: ")
-        password = input("Contraseña: ")
+        password = input("Password: ")
 
         for usuario in usuarios_registrados:
 
@@ -57,7 +56,7 @@ def login_usuario():
 
 
 # -----------------------------
-# GENERAR 500 REGISTROS
+# GENERAR 500 LECTURAS
 # -----------------------------
 def generar_lecturas():
 
@@ -70,29 +69,43 @@ def generar_lecturas():
 
 
 # -----------------------------
-# CREAR 10 USUARIOS SERVICIO
+# CREAR 10 USUARIOS DEL SERVICIO
 # -----------------------------
 def crear_usuarios_servicio():
+
+    estados = ["ACTIVO","SUSPENDIDO"]
 
     for i in range(1,11):
 
         consumos = []
 
         for j in range(30):
-            consumos.append(random.randint(50,500))
+            consumos.append(random.randint(80,300))
 
         usuario = {
             "id": i,
             "nombre": "Usuario"+str(i),
-            "documento": 1000+i,
+            "documento": random.randint(10000000,99999999),
             "estrato": random.randint(1,6),
             "consumoEnergetico": consumos,
-            "estado": "ACTIVO"
+            "estado": random.choice(estados)
         }
 
         usuarios_servicio.append(usuario)
 
     print("10 usuarios del servicio creados")
+
+
+# -----------------------------
+# MOSTRAR USUARIOS
+# -----------------------------
+def mostrar_usuarios():
+
+    print("\nID | NOMBRE | DOCUMENTO | ESTRATO | ESTADO")
+    print("------------------------------------------------")
+
+    for u in usuarios_servicio:
+        print(u["id"],"|",u["nombre"],"|",u["documento"],"|",u["estrato"],"|",u["estado"])
 
 
 # -----------------------------
@@ -102,60 +115,97 @@ def ordenar_usuarios():
 
     usuarios_servicio.sort(key=lambda x: sum(x["consumoEnergetico"]))
 
-    print("\nUsuarios ordenados por consumo:")
+    print("\n===== USUARIOS ORDENADOS POR CONSUMO =====")
+
+    for usuario in usuarios_servicio:
+
+        total = sum(usuario["consumoEnergetico"])
+
+        print("ID:",usuario["id"])
+        print("Nombre:",usuario["nombre"])
+        print("Estrato:",usuario["estrato"])
+        print("Estado:",usuario["estado"])
+        print("Consumo total:",total,"KWH")
+        print("---------------------------")
+
+
+# -----------------------------
+# AGREGAR USUARIO (append)
+# -----------------------------
+def agregar_usuario():
+
+    nombre = input("Nombre: ")
+    documento = input("Documento: ")
+    estrato = int(input("Estrato (1-6): "))
+
+    consumos = []
+
+    for i in range(30):
+        consumos.append(random.randint(80,300))
+
+    usuario = {
+        "id": len(usuarios_servicio)+1,
+        "nombre": nombre,
+        "documento": documento,
+        "estrato": estrato,
+        "consumoEnergetico": consumos,
+        "estado": "ACTIVO"
+    }
+
+    usuarios_servicio.append(usuario)
+
+    print("Usuario agregado correctamente")
+
+
+# -----------------------------
+# INSERTAR USUARIO (insert)
+# -----------------------------
+def insertar_usuario():
+
+    nuevo = {
+        "id": 999,
+        "nombre": "NuevoUsuario",
+        "documento": 12345678,
+        "estrato": 3,
+        "consumoEnergetico": [100]*30,
+        "estado": "ACTIVO"
+    }
+
+    usuarios_servicio.insert(0,nuevo)
+
+    print("Usuario insertado al inicio")
+
+
+# -----------------------------
+# ELIMINAR USUARIO (remove)
+# -----------------------------
+def eliminar_usuario():
+
+    nombre = input("Nombre del usuario a eliminar: ")
 
     for u in usuarios_servicio:
 
-        total = sum(u["consumoEnergetico"])
+        if u["nombre"] == nombre:
 
-        print(u["nombre"], "- Consumo:", total, "KWH")
-
-
-# -----------------------------
-# GESTIONAR LISTA (METODOS)
-# -----------------------------
-def gestionar_usuarios():
-
-    print("\n--- GESTIONAR USUARIOS ---")
-
-    print("1 Insertar usuario")
-    print("2 Eliminar primer usuario")
-    print("3 Eliminar último usuario")
-    print("4 Mostrar usuarios")
-
-    opcion = input("Seleccione: ")
-
-    if opcion == "1":
-
-        nuevo = {
-            "id": 99,
-            "nombre": "NuevoUsuario",
-            "documento": 9999,
-            "estrato": 3,
-            "consumoEnergetico": [100]*30,
-            "estado": "ACTIVO"
-        }
-
-        usuarios_servicio.insert(0,nuevo)
-
-        print("Usuario insertado")
-
-    elif opcion == "2":
-
-        if usuarios_servicio:
-            usuarios_servicio.remove(usuarios_servicio[0])
+            usuarios_servicio.remove(u)
             print("Usuario eliminado")
+            return
 
-    elif opcion == "3":
+    print("Usuario no encontrado")
 
-        if usuarios_servicio:
-            usuarios_servicio.pop()
-            print("Último usuario eliminado")
 
-    elif opcion == "4":
+# -----------------------------
+# ELIMINAR ÚLTIMO USUARIO (pop)
+# -----------------------------
+def eliminar_ultimo():
 
-        for u in usuarios_servicio:
-            print(u["nombre"], "-", u["estado"])
+    if usuarios_servicio:
+
+        usuarios_servicio.pop()
+        print("Último usuario eliminado")
+
+    else:
+        print("No hay usuarios")
 
 
 # -----------------------------
@@ -166,20 +216,35 @@ def menu_sistema():
     while True:
 
         print("\n--- MENU ---")
-        print("1 Gestionar usuarios del servicio")
+        print("1 Mostrar usuarios")
         print("2 Ordenar usuarios por consumo")
-        print("3 Salir")
+        print("3 Agregar usuario")
+        print("4 Insertar usuario")
+        print("5 Eliminar usuario")
+        print("6 Eliminar último usuario")
+        print("7 Salir")
 
-        opcion = input("Seleccione opción: ")
+        opcion = input("Seleccione: ")
 
         if opcion == "1":
-            gestionar_usuarios()
+            mostrar_usuarios()
 
         elif opcion == "2":
             ordenar_usuarios()
 
         elif opcion == "3":
-            print("Saliendo del sistema")
+            agregar_usuario()
+
+        elif opcion == "4":
+            insertar_usuario()
+
+        elif opcion == "5":
+            eliminar_usuario()
+
+        elif opcion == "6":
+            eliminar_ultimo()
+
+        elif opcion == "7":
             break
 
         else:
@@ -214,7 +279,6 @@ def menu_principal():
                 menu_sistema()
 
         elif opcion == "3":
-
             print("Programa finalizado")
             break
 
@@ -223,6 +287,6 @@ def menu_principal():
 
 
 # -----------------------------
-# EJECUCION DEL PROGRAMA
+# EJECUTAR PROGRAMA
 # -----------------------------
 menu_principal()
